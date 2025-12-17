@@ -28,11 +28,11 @@ def create_match(
     if str(user1_id) > str(user2_id):
         user1_id, user2_id = user2_id, user1_id
 
-    # Check membership
-    for uid in (user1_id, user2_id):
-        exists = db.get(models.PoolMember, (str(pool_id), str(uid)))
-        if not exists:
-            raise ValueError(f"User {uid} is not a member of pool {pool_id}")
+    # # Check membership
+    # for uid in (user1_id, user2_id):
+    #     exists = db.get(models.PoolMember, (str(pool_id), str(uid)))
+    #     if not exists:
+    #         raise ValueError(f"User {uid} is not a member of pool {pool_id}")
 
     match = models.Match(
         pool_id=str(pool_id),

@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Routers
-from resources import matches, pools, user_match
+from resources import matches
 
 from frameworks.db.session import engine, Base
 
@@ -74,9 +74,9 @@ app.add_middleware(
 # ------------------------------------------------------------------------------
 
 # Group by resource type
-app.include_router(pools.router, prefix="/pools", tags=["pools"])
+
 app.include_router(matches.router, prefix="/matches", tags=["matches"])
-app.include_router(user_match.router, prefix="/users", tags=["user-match"])
+
 
 # ------------------------------------------------------------------------------
 # Healthcheck
